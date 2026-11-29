@@ -83,9 +83,9 @@ export const FIGHTER_PROFILE = {
     ar: 'منافس في الملاكمة ورياضات القتال',
   },
   coachingTransparency: {
-    en: 'Trains under a coach · 1 yr training a group in Foussana (Not a certified coach)',
-    fr: 'S’entraîne avec un coach · 1 an d’encadrement de groupe à Foussana (Non certifié)',
-    ar: 'يتدرب تحت إشراف مدرب · سنة خبرة مع مجموعة في فوسانة (غير معتمد رسمياً)',
+    en: 'Former Coach, Foussana Boxing Team (1 year) · Practical coaching experience (not formally certified)',
+    fr: 'Ancien Coach, Équipe de Boxe de Foussana (1 an) · Expérience pratique sans certification officielle',
+    ar: 'مدرب سابق، فريق فوسانة للملاكمة (سنة واحدة) · خبرة تدريبية عملية دون شهادة تدريب رسمية',
   },
   city: 'Monastir',
   country: 'Tunisia',
