@@ -21,7 +21,7 @@ export function MediaKitModal({ open, onClose, lang, t }: MediaKitModalProps) {
     `Origin: Monastir Team, Tunisia | Age: 18 | Record: 8-0 (Amateur)`,
     `Specs: 63 kg (Lightweight–Welterweight) | Height: 184 cm | Reach: 187 cm`,
     `Stance & Style: Southpaw (Switch-Hitter) | Boxer-Puncher`,
-    `Background: Competed in boxing & other combat sports; trains under a coach; 1 yr training group in Foussana (not a certified coach)`,
+    `Background: Competed in boxing & other combat sports; Former Coach, Foussana Boxing Team (1 year) — practical coaching experience, without formal coaching certification`,
     `Academics & Languages: 1st-Year CS Student | Arabic, French, English, German (basic)`,
     `Email: ${FIGHTER_PROFILE.email} | WhatsApp: ${FIGHTER_PROFILE.whatsappDisplay}`,
   ].join('\n')
