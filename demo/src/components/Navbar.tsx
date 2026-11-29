@@ -15,9 +15,9 @@ export function Navbar({ lang, onChangeLang, t }: NavbarProps) {
   const links = [
     { href: '#tape', label: t.tape },
     { href: '#story', label: t.story },
-    { href: '#gallery', label: t.gallery },
+    { href: '#gallery', label: t.training },
     { href: '#sponsors', label: t.sponsors },
-    { href: '#coaching', label: t.coaching },
+    { href: '#support', label: t.support },
   ]
 
   const langOptions: Array<{ code: Language; label: string }> = [
@@ -38,7 +38,7 @@ export function Navbar({ lang, onChangeLang, t }: NavbarProps) {
               IYED OMRI
             </span>
             <span className="font-mono-tech text-[10px] tracking-[0.2em] text-[#9B9CA6]">
-              IYVER · 8–0
+              IYVER · 8–0 · 63 KG
             </span>
           </div>
         </a>

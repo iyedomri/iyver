@@ -70,7 +70,7 @@ export function Hero({ lang, t, onSelectIntent, onOpenMediaKit }: HeroProps) {
             {/* Bio CTAs */}
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <a
-                href="#contact"
+                href="#sponsors"
                 onClick={() => onSelectIntent('sponsor')}
                 className="inline-flex items-center gap-2 bg-[#D4AF37] px-5 py-3 text-xs font-bold tracking-wider text-[#070709] uppercase transition-colors hover:bg-[#e5c459]"
               >
@@ -79,8 +79,7 @@ export function Hero({ lang, t, onSelectIntent, onOpenMediaKit }: HeroProps) {
               </a>
 
               <a
-                href="#coaching"
-                onClick={() => onSelectIntent('coaching')}
+                href="#gallery"
                 className="inline-flex items-center gap-2 border border-white/20 bg-[#111118] px-5 py-3 text-xs font-bold tracking-wider text-[#F4F2ED] uppercase transition-colors hover:border-[#D4AF37]/60 hover:text-[#D4AF37]"
               >
                 {t.secondaryCta}
@@ -147,7 +146,7 @@ export function Hero({ lang, t, onSelectIntent, onOpenMediaKit }: HeroProps) {
               <div className="relative aspect-[4/5] overflow-hidden border border-white/15 bg-[#0C0C10]">
                 <img
                   src="/images/iyed-bw-guard.jpg"
-                  alt="Iyed Omri in Everlast boxing guard inside the ring"
+                  alt="Iyed Omri in boxing guard inside the ring"
                   className="h-full w-full object-cover object-[50%_18%] contrast-105"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070709] via-transparent to-[#070709]/35" />
@@ -171,7 +170,7 @@ export function Hero({ lang, t, onSelectIntent, onOpenMediaKit }: HeroProps) {
                     </div>
                   </div>
                   <div className="font-mono-tech text-[10px] tracking-widest text-[#9B9CA6]">
-                    EVERLAST · MONASTIR
+                    MONASTIR · TN
                   </div>
                 </div>
               </div>

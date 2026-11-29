@@ -1,6 +1,11 @@
 import { useEffect, useState } from 'react'
-import { ChevronLeft, ChevronRight, FileText, Maximize2, X } from 'lucide-react'
-import { GALLERY_PHOTOS, type Language } from '../data/fighter'
+import { ArrowUpRight, ChevronLeft, ChevronRight, FileText, Maximize2, Video, X } from 'lucide-react'
+import {
+  FIGHTER_PROFILE,
+  GALLERY_PHOTOS,
+  TRAINING_DISCIPLINES,
+  type Language,
+} from '../data/fighter'
 import type { TranslationContent } from '../data/translations'
 
 interface GallerySectionProps {
@@ -58,6 +63,7 @@ export function GallerySection({ lang, t, onOpenMediaKit }: GallerySectionProps)
           </button>
         </div>
 
+        {/* 4 Documented Photographs */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {GALLERY_PHOTOS.map((photo, index) => (
             <button
@@ -90,6 +96,67 @@ export function GallerySection({ lang, t, onOpenMediaKit }: GallerySectionProps)
               </div>
             </button>
           ))}
+        </div>
+
+        {/* Training & Technique Showcase (Shadowboxing, Bagwork, Padwork, Sparring) */}
+        <div className="mt-12 border border-white/12 bg-[#0B0B11] p-6 sm:p-8">
+          <div className="flex flex-col justify-between gap-4 border-b border-white/10 pb-5 md:flex-row md:items-end">
+            <div>
+              <div className="flex items-center gap-2 text-[#D4AF37]">
+                <Video className="h-4 w-4" />
+                <span className="font-mono-tech text-xs font-semibold tracking-[0.2em]">
+                  {t.showcaseEyebrow}
+                </span>
+              </div>
+              <h3 className="font-display mt-1 text-3xl tracking-wide text-[#F4F2ED] sm:text-4xl">
+                {t.showcaseTitle}
+              </h3>
+              <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-[#9B9CA6] sm:text-sm">
+                {t.showcaseSubtitle}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              <a
+                href={FIGHTER_PROFILE.socials.instagram.url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 bg-[#D4AF37] px-4 py-2.5 text-xs font-bold tracking-wider text-[#070709] uppercase transition-colors hover:bg-[#e5c459]"
+              >
+                <span>{t.showcaseCta}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </div>
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {TRAINING_DISCIPLINES.map((item) => (
+              <div
+                key={item.id}
+                className="flex flex-col justify-between border border-white/10 bg-[#101017] p-4"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono-tech text-xs font-bold text-[#D4AF37]">
+                      {item.code}
+                    </span>
+                    <span className="font-mono-tech border border-white/10 bg-white/[0.03] px-2 py-0.5 text-[10px] text-[#9B9CA6]">
+                      {item.status[lang]}
+                    </span>
+                  </div>
+                  <h4 className="mt-3 text-base font-bold text-[#F4F2ED]">
+                    {item.title[lang]}
+                  </h4>
+                  <div className="font-mono-tech mt-1 text-[11px] text-[#D4AF37]">
+                    {item.focus[lang]}
+                  </div>
+                  <p className="mt-2 text-xs leading-relaxed text-[#A8A9B3]">
+                    {item.detail[lang]}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 

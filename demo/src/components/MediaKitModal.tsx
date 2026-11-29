@@ -16,12 +16,13 @@ export function MediaKitModal({ open, onClose, lang, t }: MediaKitModalProps) {
   if (!open) return null
 
   const pitchText = [
-    `IYED OMRI (IYVER) — ATHLETE MEDIA & SPONSOR SUMMARY`,
-    `Handle: IG / TikTok @iyed._.omri | GitHub @iyedomri`,
-    `Origin: Monastir, Tunisia | Age: 18 | Record: 8-0 (Amateur)`,
-    `Specs: 63 kg (Lightweight–Welterweight) | Height: 183 cm | Reach: 184 cm`,
+    `IYED OMRI (IYVER) — ATHLETE PROFILE & MEDIA SHEET`,
+    `Socials: IG / TikTok @iyed._.omri | GitHub @iyedomri`,
+    `Origin: Monastir Team, Tunisia | Age: 18 | Record: 8-0 (Amateur)`,
+    `Specs: 63 kg (Lightweight–Welterweight) | Height: 184 cm | Reach: 187 cm`,
     `Stance & Style: Southpaw (Switch-Hitter) | Boxer-Puncher`,
-    `Background: 1st-Year CS Student | Languages: Arabic, French, English, German (basic)`,
+    `Background: Competed in boxing & other combat sports; trains under a coach; 1 yr training group in Foussana (not a certified coach)`,
+    `Academics & Languages: 1st-Year CS Student | Arabic, French, English, German (basic)`,
     `Email: ${FIGHTER_PROFILE.email} | WhatsApp: ${FIGHTER_PROFILE.whatsappDisplay}`,
   ].join('\n')
 
@@ -97,7 +98,7 @@ export function MediaKitModal({ open, onClose, lang, t }: MediaKitModalProps) {
               </div>
               <div>
                 <span className="text-[#8E8F99]">Height / Reach:</span>{' '}
-                <strong className="text-[#F4F2ED]">183 / 184 cm</strong>
+                <strong className="text-[#F4F2ED]">184 / 187 cm</strong>
               </div>
               <div>
                 <span className="text-[#8E8F99]">Stance:</span>{' '}
@@ -109,9 +110,23 @@ export function MediaKitModal({ open, onClose, lang, t }: MediaKitModalProps) {
 
             <div>
               <div className="font-mono-tech text-[10px] font-bold tracking-[0.2em] text-[#D4AF37]">
+                {t.backgroundLabel}
+              </div>
+              <ul className="mt-2 space-y-1 text-xs text-[#D6D5CE]">
+                {t.backgroundItems.map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <span className="text-[#D4AF37]">—</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <div className="font-mono-tech text-[10px] font-bold tracking-[0.2em] text-[#D4AF37]">
                 {t.lookingForLabel}
               </div>
-              <ul className="mt-2 space-y-1.5 text-xs text-[#E2DFD6]">
+              <ul className="mt-2 space-y-1 text-xs text-[#E2DFD6]">
                 {t.lookingForItems.map((item) => (
                   <li key={item} className="flex items-start gap-2">
                     <span className="text-[#D4AF37]">•</span>

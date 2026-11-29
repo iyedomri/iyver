@@ -48,7 +48,7 @@ export function App() {
           onSelectIntent={(intent) => setSelectedIntent(intent)}
         />
 
-        <TaleOfTheTape lang={lang} t={t.tape} />
+        <TaleOfTheTape t={t.tape} />
 
         <StorySection t={t.story} />
 
@@ -60,11 +60,11 @@ export function App() {
 
         <SponsorSection
           t={t.sponsors}
-          onChoosePackage={handleSelectPackageOrService}
+          onChooseWay={handleSelectPackageOrService}
         />
 
         <CoachingSection
-          t={t.coaching}
+          t={t.support}
           onChooseService={handleSelectPackageOrService}
         />
 

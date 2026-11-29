@@ -1,19 +1,11 @@
 import { Ruler, Shield } from 'lucide-react'
-import type { Language } from '../data/fighter'
 import type { TranslationContent } from '../data/translations'
 
 interface TaleOfTheTapeProps {
-  lang: Language
   t: TranslationContent['tape']
 }
 
-const NOTE_BY_LANG: Record<Language, string> = {
-  en: '63 kg current fight weight · 183 cm frame · Switch-hitting Southpaw ready for Lightweight & Welterweight competition.',
-  fr: 'Poids actuel 63 kg · 183 cm · Fausse patte switch-hitter prêt pour les catégories Légers et Welters.',
-  ar: 'الوزن الحالي 63 كغ · الطول 183 سم · أعسر بقدرة تبديل الوضعية جاهز لنزالات الوزن الخفيف والوسط.',
-}
-
-export function TaleOfTheTape({ lang, t }: TaleOfTheTapeProps) {
+export function TaleOfTheTape({ t }: TaleOfTheTapeProps) {
   return (
     <section id="tape" className="border-b border-white/10 bg-[#070709] py-14 md:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -73,7 +65,7 @@ export function TaleOfTheTape({ lang, t }: TaleOfTheTapeProps) {
 
             <div className="mt-4 flex items-center gap-3 border border-white/10 bg-[#0E0E14] px-4 py-3 text-xs text-[#A9AAB4]">
               <Shield className="h-4 w-4 shrink-0 text-[#D4AF37]" />
-              <span>{NOTE_BY_LANG[lang]}</span>
+              <span>{t.bottomNote}</span>
             </div>
           </div>
         </div>

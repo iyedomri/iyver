@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Check, Code2, Copy, Instagram, Mail, MessageCircle } from 'lucide-react'
+import { Check, Code2, Copy, Info, Instagram, Mail, MessageCircle } from 'lucide-react'
 import { FIGHTER_PROFILE, type InquiryIntent } from '../data/fighter'
 import type { TranslationContent } from '../data/translations'
 
@@ -32,10 +32,10 @@ export function ContactHub({
 
   const buildPayload = () => {
     const lines = [
-      `[${currentIntentMeta.label}] Inquiry for Iyed Omri (IYVER)`,
+      `[${currentIntentMeta.label}] Message for Iyed Omri (IYVER)`,
       name.trim() ? `Name: ${name.trim()}` : '',
-      org.trim() ? `Brand/Org: ${org.trim()}` : '',
-      topic.trim() ? `Focus: ${topic.trim()}` : '',
+      org.trim() ? `Brand/Gym/Org: ${org.trim()}` : '',
+      topic.trim() ? `Topic: ${topic.trim()}` : '',
       message.trim() ? `Details: ${message.trim()}` : '',
     ].filter(Boolean)
     return lines.join('\n')
@@ -46,7 +46,7 @@ export function ContactHub({
   )}`
 
   const mailtoUrl = `mailto:${FIGHTER_PROFILE.email}?subject=${encodeURIComponent(
-    `[${currentIntentMeta.label}] ${topic.trim() || 'Opportunity with Iyed Omri (IYVER)'}`
+    `[${currentIntentMeta.label}] ${topic.trim() || 'Inquiry for Iyed Omri (IYVER)'}`
   )}&body=${encodeURIComponent(buildPayload())}`
 
   const handleCopyMessage = async () => {
@@ -85,7 +85,7 @@ export function ContactHub({
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Interactive Inquiry Builder */}
           <div className="border border-white/12 bg-[#0C0C12] p-5 sm:p-7 lg:col-span-7">
-            <div className="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <div className="mb-5 grid grid-cols-1 gap-2 sm:grid-cols-3">
               {t.intents.map((intent) => {
                 const active = intent.id === selectedIntent
                 return (
@@ -195,6 +195,11 @@ export function ContactHub({
                   </>
                 )}
               </button>
+            </div>
+
+            <div className="mt-4 flex items-start gap-2 border-t border-white/10 pt-3 text-[11px] leading-relaxed text-[#8E8F99]">
+              <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D4AF37]" />
+              <span>{t.handoffNote}</span>
             </div>
           </div>
 

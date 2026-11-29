@@ -1,6 +1,6 @@
 export type Language = 'en' | 'fr' | 'ar'
 
-export type InquiryIntent = 'sponsor' | 'fight' | 'coaching' | 'appearance'
+export type InquiryIntent = 'sponsor' | 'fight' | 'collab'
 
 export interface GalleryPhoto {
   id: string
@@ -20,6 +20,32 @@ export interface GalleryPhoto {
   }
 }
 
+export interface TrainingDiscipline {
+  id: string
+  code: string
+  title: {
+    en: string
+    fr: string
+    ar: string
+  }
+  focus: {
+    en: string
+    fr: string
+    ar: string
+  }
+  detail: {
+    en: string
+    fr: string
+    ar: string
+  }
+  status: {
+    en: string
+    fr: string
+    ar: string
+  }
+  reelUrl?: string
+}
+
 export const FIGHTER_PROFILE = {
   fullName: 'Iyed Omri',
   alias: 'IYVER',
@@ -27,9 +53,9 @@ export const FIGHTER_PROFILE = {
   age: 18,
   record: '8–0',
   recordNote: {
-    en: 'Undefeated Amateur Prospect',
-    fr: 'Espoir Amateur Invaincu',
-    ar: 'ملاكم هاوٍ بلا هزيمة',
+    en: 'Amateur Boxing Record',
+    fr: 'Palmarès Boxe Amateur',
+    ar: 'سجل ملاكمة الهواة',
   },
   currentWeight: '63 kg',
   divisionRange: {
@@ -37,19 +63,29 @@ export const FIGHTER_PROFILE = {
     fr: 'Poids Légers – Welters',
     ar: 'الوزن الخفيف – الوسط',
   },
-  height: '183 cm',
-  heightImperial: "6'0\"",
-  reach: '184 cm',
-  reachImperial: '72.4"',
+  height: '184 cm',
+  heightImperial: "6'0.5\"",
+  reach: '187 cm',
+  reachImperial: '73.6"',
   stance: {
     en: 'Southpaw · Switch-Hitter',
     fr: 'Fausse Patte · Switch-Hitter',
-    ar: 'أعسر (Southpaw) · تبديل الوضعيات',
+    ar: 'أعسر · تبديل الوضعيات',
   },
   style: {
     en: 'Boxer-Puncher',
     fr: 'Boxeur-Puncheur',
     ar: 'ملاكم تكتيكي وقوي الضربات',
+  },
+  experience: {
+    en: 'Boxing & Combat Sports Competitor',
+    fr: 'Compétiteur Boxe & Sports de Combat',
+    ar: 'منافس في الملاكمة ورياضات القتال',
+  },
+  coachingTransparency: {
+    en: 'Trains under a coach · 1 yr training a group in Foussana (Not a certified coach)',
+    fr: 'S’entraîne avec un coach · 1 an d’encadrement de groupe à Foussana (Non certifié)',
+    ar: 'يتدرب تحت إشراف مدرب · سنة خبرة مع مجموعة في فوسانة (غير معتمد رسمياً)',
   },
   city: 'Monastir',
   country: 'Tunisia',
@@ -69,7 +105,7 @@ export const FIGHTER_PROFILE = {
     { code: 'EN', name: { en: 'English', fr: 'Anglais', ar: 'الإنجليزية' }, level: { en: 'Fluent', fr: 'Courant', ar: 'طلاقة' } },
     { code: 'DE', name: { en: 'German', fr: 'Allemand', ar: 'الألمانية' }, level: { en: 'Basic', fr: 'Notions', ar: 'أساسيات' } },
   ],
-  // Note: User typed iyedomri922@gmaim.com; normalized to @gmail.com in demo for testing. Verify before moving to main.
+  // Note: User typed iyedomri922@gmaim.com; normalized to @gmail.com in demo. Verify before moving to main.
   email: 'iyedomri922@gmail.com',
   whatsappDisplay: '+216 21 442 928',
   whatsappDigits: '21621442928',
@@ -93,7 +129,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'bw-guard',
     src: '/images/iyed-bw-guard.jpg',
-    alt: 'Iyed Omri in high boxing guard wearing Everlast gloves in monochrome lighting',
+    alt: 'Iyed Omri in high boxing guard wearing Everlast gloves inside the ring',
     objectPosition: '50% 20%',
     aspectClass: 'aspect-[3/4]',
     tag: {
@@ -102,9 +138,9 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
       ar: 'تركيز الحلبة',
     },
     caption: {
-      en: 'High guard, sharp eyes, southpaw range.',
-      fr: 'Garde haute, regard vif, allonge de gaucher.',
-      ar: 'حراسة عالية، تركيز حاد، ومدى أعسر.',
+      en: 'High guard and composure at 184 cm.',
+      fr: 'Garde haute et sang-froid pour 184 cm.',
+      ar: 'حراسة عالية وهدوء بطول 184 سم.',
     },
   },
   {
@@ -119,15 +155,15 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
       ar: 'بين الجولات',
     },
     caption: {
-      en: 'Conditioned at 63 kg with 183 cm frame.',
-      fr: 'Affûté à 63 kg pour 183 cm.',
-      ar: 'جاهزية بدنية في وزن 63 كغ بطول 183 سم.',
+      en: '63 kg conditioning with 187 cm reach.',
+      fr: 'Conditionné à 63 kg avec 187 cm d’allonge.',
+      ar: 'جاهزية في وزن 63 كغ ومدى 187 سم.',
     },
   },
   {
     id: 'ring-corner',
     src: '/images/iyed-ring-corner.jpg',
-    alt: 'Iyed Omri standing in the yellow ring corner backlit in training apparel',
+    alt: 'Iyed Omri standing in the yellow ring corner in training apparel',
     objectPosition: '50% 22%',
     aspectClass: 'aspect-[3/4]',
     tag: {
@@ -136,26 +172,125 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
       ar: 'حضور في الزاوية',
     },
     caption: {
-      en: 'Calm under the lights before the bell.',
-      fr: 'Calme sous les projecteurs avant le gong.',
-      ar: 'هدوء تحت الأضواء قبل قرع الجرس.',
+      en: 'Training discipline in the corner.',
+      fr: 'Discipline d’entraînement dans le coin.',
+      ar: 'انضباط التدريب في الزاوية.',
     },
   },
   {
     id: 'gym-guard',
     src: '/images/iyed-gym-guard.jpg',
-    alt: 'Iyed Omri wrapped hands up in tight peekaboo guard inside boxing ring',
+    alt: 'Iyed Omri wrapped hands up in tight guard inside boxing ring',
     objectPosition: '50% 35%',
     aspectClass: 'aspect-[3/4]',
     tag: {
-      en: 'RAW WORK',
-      fr: 'TRAVAIL BRUT',
-      ar: 'تدريب حقيقي',
+      en: 'GYM WORK',
+      fr: 'TRAVAIL EN SALLE',
+      ar: 'العمل في الصالة',
     },
     caption: {
-      en: 'No shortcuts. Just rounds, sweat, and craft.',
-      fr: 'Aucun raccourci. Rounds, sueur et maîtrise.',
-      ar: 'لا طرق مختصرة. جولات وعرق وإتقان.',
+      en: 'Daily gym sessions—wraps, rounds, fundamentals.',
+      fr: 'Séances quotidiennes—bandages, rounds et bases.',
+      ar: 'حصص يومية—أربطة، جولات وأساسيات.',
+    },
+  },
+]
+
+export const TRAINING_DISCIPLINES: TrainingDiscipline[] = [
+  {
+    id: 'shadowboxing',
+    code: '01',
+    title: {
+      en: 'Shadowboxing & Footwork',
+      fr: 'Shadowboxing & Déplacements',
+      ar: 'الملاكمة الهوائية وحركة القدمين',
+    },
+    focus: {
+      en: 'Southpaw Angles · Switch Transitions',
+      fr: 'Angles Gaucher · Transitions Switch',
+      ar: 'زوايا الأعسر · تبديل الوضعية',
+    },
+    detail: {
+      en: 'Rhythm, balance, defensive slips, and seamless stance shifts practiced deliberately at fight pace.',
+      fr: 'Rythme, équilibre, esquives et changements de garde travaillés à allure réelle.',
+      ar: 'الإيقاع، التوازن، المراوغة الدفاعية وتبديل الوضعية بسرعة النزال.',
+    },
+    status: {
+      en: 'Posted on IG / TikTok',
+      fr: 'Publié sur IG / TikTok',
+      ar: 'منشور على IG / TikTok',
+    },
+  },
+  {
+    id: 'bagwork',
+    code: '02',
+    title: {
+      en: 'Heavy Bag Rounds',
+      fr: 'Rounds au Sac Lourd',
+      ar: 'جولات كيس الملاكمة',
+    },
+    focus: {
+      en: '187 cm Reach Control · Combinations',
+      fr: 'Contrôle d’Allonge 187 cm · Enchaînements',
+      ar: 'استغلال مدى 187 سم · تركيبات هجومية',
+    },
+    detail: {
+      en: 'Long-range jabs, crisp body-head hooks, and maintaining leverage from the outside at 63 kg.',
+      fr: 'Jabs longs, enchaînements corps-tête et frappe à distance à 63 kg.',
+      ar: 'لكمات مستقيمة بعيدة المدى وتركيبات للجسم والرأس في وزن 63 كغ.',
+    },
+    status: {
+      en: 'Documented in Training',
+      fr: 'Documenté à l’entraînement',
+      ar: 'موثق من التدريبات',
+    },
+  },
+  {
+    id: 'padwork',
+    code: '03',
+    title: {
+      en: 'Padwork & Timing',
+      fr: 'Pattes d’Ours & Timing',
+      ar: 'البادز والتوقيت',
+    },
+    focus: {
+      en: 'Coach-Led Drills · Counter Speed',
+      fr: 'Travail avec Coach · Vitesse de Contre',
+      ar: 'تمارين مع المدرب · سرعة الرد',
+    },
+    detail: {
+      en: 'Sharp combinations, defensive exits, and reactive counters under coach supervision.',
+      fr: 'Combinaisons rapides, sorties défensives et contres sous supervision du coach.',
+      ar: 'تركيبات سريعة وخروج دفاعي وردود فعل تحت إشراف المدرب.',
+    },
+    status: {
+      en: 'Active Camp Footage',
+      fr: 'Vidéos de préparation',
+      ar: 'لقطات التحضير',
+    },
+  },
+  {
+    id: 'sparring',
+    code: '04',
+    title: {
+      en: 'Live Sparring',
+      fr: 'Sparring Appuyé',
+      ar: 'السبارينغ المباشر',
+    },
+    focus: {
+      en: 'Composure · Distance Management',
+      fr: 'Sang-froid · Gestion de Distance',
+      ar: 'الهدوء · إدارة المسافة',
+    },
+    detail: {
+      en: 'Testing ring IQ, guard discipline, and switch-hitting adjustments against varied styles.',
+      fr: 'Mise en application du QI boxe, de la garde et des ajustements face à divers styles.',
+      ar: 'اختبار الذكاء القتالي، الحراسة والتأقلم مع مختلف الأساليب.',
+    },
+    status: {
+      en: 'Gym Sessions',
+      fr: 'Sessions en salle',
+      ar: 'حصص في النادي',
     },
   },
 ]
